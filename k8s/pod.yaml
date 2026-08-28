@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: 3dgs-api
+  labels:
+    app: 3dgs-api
+spec:
+  containers:
+    - name: api
+      image: 3dgs-api:0.1
+      imagePullPolicy: IfNotPresent
+      ports:
+        - name: http
+          containerPort: 8000

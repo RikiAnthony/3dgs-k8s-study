@@ -1,0 +1,8 @@
+{
+  "name": "3dgs-k8s-study",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  }
+}
