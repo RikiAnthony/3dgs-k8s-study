@@ -27,12 +27,6 @@ spec:
                   name: 3dgs-api-config
                   key: STARTUP_DELAY_MS
 
-            - name: API_KEY
-              valueFrom:
-                secretKeyRef:
-                  name: 3dgs-api-secret
-                  key: API_KEY
-
           lifecycle:
             preStop:
               exec:
