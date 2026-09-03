@@ -23,3 +23,14 @@ dist/
 # Kubernetes credentials
 kubeconfig
 kubeconfig.*
+
+# Terraform local files
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Terraform local-file learning output
+infra/terraform/learning/local-file/terraform-created.txt
