@@ -4,7 +4,18 @@ Node.jsで作成した検証用APIを、Docker・kind・Kubernetes・Envoy Gatew
 
 現時点の`3dgs-api`は、3D Gaussian Splatting（3DGS）の計算処理そのものではありません。KubernetesのDeployment、Service、Gateway API、HPA、VPAなどを学習し、将来3DGS処理へ置き換えるための軽量な検証用APIです。
 
-## 現在の到達点
+## 計画と進捗（2026-10-11更新）
+
+- [学習・実装ロードマップ](docs/ROADMAP.md)：全体の順序、各段階の完了条件、次に取り組む内容。
+- [進捗記録](docs/PROGRESS.md)：実装・動作確認・理解の状況と、確認できた根拠。
+
+ローカルKubernetesの段階5-Lは、既存READMEと学習記録で完了が報告されています。現在はTerraform・AWS/EKSの学習に進んでいます。ただし、今回確認したGitHubのコードはTerraformの `local-file` 実習までで、Mac側にあるAWS/EKSの追加ファイルはまだ反映されていません。GitHubにファイルがあることと、実環境で動作確認できたことを分けて記録します。
+
+3DGSの最初の作品は、既存データを自分のAPIから配信し、ブラウザで表示するアプリをDocker・ローカルKubernetesへ載せることを目指します。画像から3DGSを生成する処理は、その後の拡張です。
+
+実装コードは本人が理解しながら作成し、アシスタントは計画・説明・進捗のMarkdownを更新します。詳細な運用は[進捗更新のルール](docs/PROGRESS.md#進捗更新のルール)を参照してください。
+
+## ローカル基盤の到達点
 
 - Docker ImageからNode.js APIを起動
 - kind上にKubernetesクラスタを再構築
@@ -21,11 +32,11 @@ Node.jsで作成した検証用APIを、Docker・kind・Kubernetes・Envoy Gatew
 
 ```mermaid
 flowchart TB
-    Client["curl / Client"] --> Proxy["Envoy Proxy<br/>data plane"]
+    Client["curl / Client"] --> Proxy["Envoy Proxy"]
     Proxy --> Service["Service: 3dgs-api"]
     Service --> App["3dgs-api Pod"]
 
-    GatewayAPI["GatewayClass / Gateway / HTTPRoute"] --> Controller["Envoy Gateway Controller<br/>control plane"]
+    GatewayAPI["GatewayClass / Gateway / HTTPRoute"] --> Controller["Envoy Gateway Controller"]
     Controller --> Proxy
 
     Metrics["Metrics Server"] --> HPA["HPA Controller"]
@@ -51,17 +62,23 @@ flowchart TB
 ├── Dockerfile
 ├── package.json
 ├── server.js
+├── docs
+│   ├── ROADMAP.md
+│   └── PROGRESS.md
 ├── infra
 │   ├── versions.env
 │   ├── kind
 │   │   └── cluster.yaml
-│   └── helm
-│       ├── envoy-gateway
-│       │   └── values.yaml
-│       ├── metrics-server
-│       │   └── values.yaml
-│       └── vpa
-│           └── values.yaml
+│   ├── helm
+│   │   ├── envoy-gateway
+│   │   │   └── values.yaml
+│   │   ├── metrics-server
+│   │   │   └── values.yaml
+│   │   └── vpa
+│   │       └── values.yaml
+│   └── terraform
+│       └── learning
+│           └── local-file
 └── k8s
     ├── base
     │   ├── deployment.yaml
@@ -418,4 +435,6 @@ Mac側のGitファイルとDocker Imageは残ります。再度「空の環境�
 
 ## 次の段階
 
-次はTerraformの基礎とAWS/EKS向けの構成設計へ進みます。AWSリソースを作る前に、構成、料金が発生する箇所、`terraform destroy`を含む削除手順を確認します。
+Terraformの基礎とAWS/EKSの学習を進めています。まずMac側の学習用コードを本人が確認・コミット・pushし、GitHubと実際の進捗をそろえます。その後、構成の説明と動作確認の結果を進捗記録へ追加します。
+
+AWS/EKSの学習と3DGSアプリの実装は、[ロードマップ](docs/ROADMAP.md)で別の段階として管理します。ローカルで3DGSを表示する作品の完成に、AWSの常時稼働は必須ではありません。
