@@ -8,12 +8,13 @@ Node.jsで作成した検証用APIを、Docker・kind・Kubernetes・Envoy Gatew
 
 - [学習・実装ロードマップ](docs/ROADMAP.md)：全体の順序、各段階の完了条件、次に取り組む内容。
 - [進捗記録](docs/PROGRESS.md)：実装・動作確認・理解の状況と、確認できた根拠。
+- [確認テストと理解度](docs/UNDERSTANDING.md)：過去の回答、暫定評価、復習と再確認の項目。
 
-ローカルKubernetesの段階5-Lは、既存READMEと学習記録で完了が報告されています。現在はTerraform・AWS/EKSの学習に進んでいます。ただし、今回確認したGitHubのコードはTerraformの `local-file` 実習までで、Mac側にあるAWS/EKSの追加ファイルはまだ反映されていません。GitHubにファイルがあることと、実環境で動作確認できたことを分けて記録します。
+ローカルKubernetesの段階5-Lは、既存READMEと学習記録で完了が報告されています。現在はTerraform・AWS/EKSの実習と理解の振り返りを進めています。過去の会話にはEKSでの外部公開とv1→v2更新の成功記録がありますが、実習の成功と構成を説明できることは分けて記録します。ただし、今回確認したGitHubのコードはTerraformの `local-file` 実習までで、Mac側にあるAWS/EKSの追加ファイルはまだ反映されていません。GitHubにファイルがあることと、実環境で動作確認できたことを分けて記録します。
 
 3DGSの最初の作品は、既存データを自分のAPIから配信し、ブラウザで表示するアプリをDocker・ローカルKubernetesへ載せることを目指します。画像から3DGSを生成する処理は、その後の拡張です。
 
-実装コードは本人が理解しながら作成し、アシスタントは計画・説明・進捗のMarkdownを更新します。詳細な運用は[進捗更新のルール](docs/PROGRESS.md#進捗更新のルール)を参照してください。
+実装コードは本人が理解しながら作成し、アシスタントは計画・説明・進捗・理解度のMarkdownを更新します。文書の変更は作業ブランチへpushし、PR（変更内容を確認して取り込む提案）を作成して、本人の確認後にmainへ取り込みます。詳細な運用は[進捗更新のルール](docs/PROGRESS.md#進捗更新のルール)を参照してください。
 
 ## ローカル基盤の到達点
 
@@ -64,7 +65,8 @@ flowchart TB
 ├── server.js
 ├── docs
 │   ├── ROADMAP.md
-│   └── PROGRESS.md
+│   ├── PROGRESS.md
+│   └── UNDERSTANDING.md
 ├── infra
 │   ├── versions.env
 │   ├── kind
