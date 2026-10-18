@@ -61,7 +61,7 @@ const server = http.createServer((request, response) => {
     "Content-Type": "text/plain; charset=utf-8",
   });
 
-  response.end(`Hello from 3DGS API: ${instanceId}\n`);
+  response.end(`Hello from 3DGS API v2: ${instanceId}\n`);
 });
 
 console.log(`Waiting ${startupDelayMs}ms before starting server`);

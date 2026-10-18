@@ -37,12 +37,12 @@ flowchart TB
 
 ### Control planeとdata plane
 
-| 区分 | この環境で該当するもの | 役割 |
-| --- | --- | --- |
-| Kubernetes control plane | API Server、etcd、Scheduler、Controller Manager | クラスタ全体の状態を管理する |
-| Envoy Gateway control plane | `Deployment/envoy-gateway`とそのPod | Gateway APIを監視し、Envoy Proxyの構成を作る |
-| Envoy data plane | `Deployment/envoy-default-3dgs-api-gateway-*`とそのPod・Service | 実際のHTTPリクエストを受け、`3dgs-api`へ転送する |
-| Application data plane | `Service/3dgs-api`と`3dgs-api` Pod | APIリクエストを処理して応答する |
+| 区分                        | この環境で該当するもの                                          | 役割                                             |
+| --------------------------- | --------------------------------------------------------------- | ------------------------------------------------ |
+| Kubernetes control plane    | API Server、etcd、Scheduler、Controller Manager                 | クラスタ全体の状態を管理する                     |
+| Envoy Gateway control plane | `Deployment/envoy-gateway`とそのPod                             | Gateway APIを監視し、Envoy Proxyの構成を作る     |
+| Envoy data plane            | `Deployment/envoy-default-3dgs-api-gateway-*`とそのPod・Service | 実際のHTTPリクエストを受け、`3dgs-api`へ転送する |
+| Application data plane      | `Service/3dgs-api`と`3dgs-api` Pod                              | APIリクエストを処理して応答する                  |
 
 ## ディレクトリ構成
 
@@ -76,27 +76,27 @@ flowchart TB
 
 ### `infra/`と`k8s/`の違い
 
-| 場所 | 管理対象 | 適用する道具 |
-| --- | --- | --- |
-| `infra/kind/` | ローカルKubernetesクラスタの構成 | `kind create cluster` |
-| `infra/helm/` | Envoy Gateway、Metrics Server、VPAの設定値 | `helm upgrade --install -f` |
-| `infra/versions.env` | kind nodeとHelm Chartの固定バージョン | Shellの`source` |
-| `k8s/base/` | 環境共通のアプリDeploymentとService | Kustomize |
-| `k8s/overlays/local/` | ローカル固有の差分、Gateway、HPA、VPA | `kubectl apply -k` |
-| `k8s/overlays/production/` | 将来の本番環境用差分 | Kustomize |
+| 場所                       | 管理対象                                   | 適用する道具                |
+| -------------------------- | ------------------------------------------ | --------------------------- |
+| `infra/kind/`              | ローカルKubernetesクラスタの構成           | `kind create cluster`       |
+| `infra/helm/`              | Envoy Gateway、Metrics Server、VPAの設定値 | `helm upgrade --install -f` |
+| `infra/versions.env`       | kind nodeとHelm Chartの固定バージョン      | Shellの`source`             |
+| `k8s/base/`                | 環境共通のアプリDeploymentとService        | Kustomize                   |
+| `k8s/overlays/local/`      | ローカル固有の差分、Gateway、HPA、VPA      | `kubectl apply -k`          |
+| `k8s/overlays/production/` | 将来の本番環境用差分                       | Kustomize                   |
 
 `k8s/examples/`と`k8s/pod.yaml`は学習用の単独ファイルです。`k8s/overlays/local/kustomization.yaml`から参照されていないため、`kubectl apply -k k8s/overlays/local`では適用されません。
 
 ## 固定している主なバージョン
 
-| 対象 | 検証済みバージョン |
-| --- | --- |
-| Kubernetes / kind node | v1.36.1 |
-| Envoy Gateway Chart / App | v1.9.0 |
-| Metrics Server Chart | 3.14.0（App 0.9.0） |
-| Vertical Pod Autoscaler Chart | 0.11.0（App 1.7.1） |
-| Node.js base image | Node.js v24.20.0相当のdigest固定image |
-| Application image | `3dgs-api:0.6` |
+| 対象                          | 検証済みバージョン                    |
+| ----------------------------- | ------------------------------------- |
+| Kubernetes / kind node        | v1.36.1                               |
+| Envoy Gateway Chart / App     | v1.9.0                                |
+| Metrics Server Chart          | 3.14.0（App 0.9.0）                   |
+| Vertical Pod Autoscaler Chart | 0.11.0（App 1.7.1）                   |
+| Node.js base image            | Node.js v24.20.0相当のdigest固定image |
+| Application image             | `3dgs-api:0.6`                        |
 
 正確なkind node imageとHelm Chartのバージョンは`infra/versions.env`を参照します。Dockerのbase imageは`Dockerfile`でdigestまで固定しています。
 
@@ -419,3 +419,11 @@ Mac側のGitファイルとDocker Imageは残ります。再度「空の環境�
 ## 次の段階
 
 次はTerraformの基礎とAWS/EKS向けの構成設計へ進みます。AWSリソースを作る前に、構成、料金が発生する箇所、`terraform destroy`を含む削除手順を確認します。
+
+## 個人・アカウント識別情報の表記
+
+{
+"UserId": "<REDACTED>",
+"Account": "<REDACTED_ACCOUNT_ID>",
+"Arn": "<REDACTED_ARN>"
+}
